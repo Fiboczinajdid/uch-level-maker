@@ -18,7 +18,7 @@ jobs:
       - run: pip install -r requirements.txt pyinstaller
       - run: python test_uch_level.py
       - run: python test_editor.py
-      - run: pyinstaller --noconfirm --windowed --name "UCH Level Maker" --icon icon.ico editor.py
+      - run: pyinstaller --noconfirm --windowed --name "UCH Level Maker" --icon icon.ico --add-data "icon.svg;." editor.py
       - run: choco install innosetup --no-progress -y
       - shell: pwsh
         run: |

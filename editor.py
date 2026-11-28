@@ -11,6 +11,7 @@ import json
 import math
 import os
 import struct
+import sys
 import warnings
 
 import pygame
@@ -227,10 +228,8 @@ class Editor:
     def __init__(self):
         pygame.init()
         self.desk, self.screen = pygame.display.get_desktop_sizes()[0], None
-        icon = pygame.Surface((32, 32), pygame.SRCALPHA)
-        for c, r in (((208, 101, 59), (2, 20, 18, 10)), ((69, 139, 179), (12, 10, 18, 10)), ((246, 200, 62), (22, 20, 8, 10))):
-            icon.fill(c, r)
-        pygame.display.set_icon(icon)
+        here = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))  # _MEIPASS: inside the PyInstaller build
+        pygame.display.set_icon(pygame.image.load_sized_svg(os.path.join(here, "icon.svg"), (32, 32)))
         font = next((f for f in FONTS if os.path.exists(f)), None)
         self.big, self.font, self.small = (pygame.font.Font(font, size) for size in (20, 15, 13))
         self.icons = {}
